@@ -8,8 +8,7 @@ Or, from this folder:
 Then open http://127.0.0.1:8765
 
 THE DIRECTION
-Inspired by https://www.cindyly.design/:
-a quiet grid, serif and sans typography, a tactile hero object, a floating
+A quiet grid, serif and sans typography, a tactile hero object, a floating
 dock, and separate spaces for work, a profile, and playful experiments.
 The pocket workspace, illustrations, icons, layout code, and interactions
 are original implementations. Cindy's photos, artwork, source code, and
