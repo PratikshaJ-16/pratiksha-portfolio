@@ -1,6 +1,8 @@
 PRATIKSHA JANBANDHU — A SMALL PERSONAL WORKSPACE
 Built 30 November 2026
 
+🌐 Live Portfolio: https://pratiksha-portfolio-beta.vercel.app/
+
 OPEN
 Double-click index.html. No installation or build step is required.
 Or, from this folder:
