@@ -1,0 +1,82 @@
+ASSETS AND SOURCE NOTES — 30 NOVEMBER 2026
+
+CURRENT VISUAL REFERENCE
+Cindy Ly — Product Designer
+https://www.cindyly.design/
+Inspected the live homepage, Work, Profile, and Quests views.
+The fine grid, calm desktop metaphor, serif typography, central object,
+and floating dock informed this adaptation.
+No designer photos, illustrations, screenshots, source code, or personal
+biography from the reference are distributed with this portfolio.
+
+CURRENT ARTWORK
+The pocket terminal is live HTML/CSS with an original pixel-buddy SVG.
+The code papers, coffee-map composition, C++ note, React flow, profile
+cards, personal mark, favicon, and dock icons are original code-native
+compositions made for this implementation.
+Covers are labelled project illustration; no fake application screenshots
+are represented as completed interfaces.
+The coffee glyph in the sticker board uses the operating system emoji font.
+All other graphics are CSS, SVG, or text.
+Reference screenshots used for analysis stay outside the site in work/.
+
+RESUME AND PERSONAL INFORMATION
+Source: user-supplied 1111 1.pdf, received 30 November 2026.
+The unchanged file is bundled at assets/resume.pdf.
+The two project repositories were also consulted:
+https://github.com/PratikshaJ-16/repository-intel
+https://github.com/PratikshaJ-16/cafe-hop-girlies
+Their READMEs corroborated the project names, purpose, and main stacks.
+Resume claims are transcribed as supplied, including the LeetCode count,
+three merged NeutralinoJS pull requests, and Flipkart GRiD semi-finalist.
+Direct URLs were recovered from the PDF hyperlink annotations, including
+the full LinkedIn URL and the OCL pull request URL.
+No unprovided personal portrait is substituted with a stock person.
+
+ACTIVE FONTS
+Manrope: assets/manrope.ttf, variable 200–800.
+https://github.com/google/fonts/tree/main/ofl/manrope
+Instrument Serif: assets/instrument-serif.ttf and
+assets/instrument-serif-italic.ttf.
+https://github.com/google/fonts/tree/main/ofl/instrumentserif
+Both are bundled locally under the SIL Open Font License.
+Keep Manrope-OFL.txt and InstrumentSerif-OFL.txt when distributing.
+
+PRESERVED HISTORICAL DEPENDENCIES — NOT LOADED AT RUNTIME
+GSAP 3.15.1 and SplitText / ScrollTrigger / Flip / MotionPathPlugin:
+GreenSock standard no-charge license, not MIT.
+https://gsap.com/standard-license
+Complete notice in assets/vendor/GSAP-LICENSE-NOTICE.txt.
+three.js 0.187.0: MIT, full text in assets/vendor/THREE-LICENSE.txt.
+Versions, package integrity, and file hashes: assets/vendor/versions.json.
+The older foundation.js and chrome-knot.webp are preserved for continuity
+but are not referenced by the current active page.
+The prior generated sculpture's original notes remain in earlier
+checkpoints; it is not part of this design's visual content.
+
+RUNTIME
+Only content.js, app.js, styles.css, the local fonts, and configured local
+images are requested. The PDF is loaded when the visitor opens the resume.
+No GSAP, WebGL, third-party JavaScript, analytics, or remote media runtime
+dependency is used by this revision.
+
+
+
+FLUID AND STICKER REVISION — 30 NOVEMBER 2026
+Seven original SVG sticker illustrations are included under assets/stickers:
+flower.svg, coffee.svg, cat.svg, star.svg, code.svg, heart.svg, plant.svg.
+They use original paths, shapes, and text with white sticker borders.
+No sticker artwork from Cindy Ly's site is included.
+fluid.js and fluid.css are original local interaction and presentation code.
+No new framework, package, CDN, or animation-library dependency was added.
+Motion uses requestAnimationFrame springs, Web Animations, CSS, and the
+native View Transitions API with a fallback and reduced-motion path.
+The global sticker desk stores positions/kinds/angles only in the visitor's
+browser localStorage; there is no network transmission.
+
+REFERENCE REVIEW LIMIT
+The text page was rechecked. A fresh live interactive browser review hit
+an automatic approval timeout. Earlier local reference captures and the
+saved interface inventory were used for the detailed visual comparison.
+This is an adaptation with the portfolio owner's content and original art,
+not a redistribution of the reference's source, photos, or illustrations.

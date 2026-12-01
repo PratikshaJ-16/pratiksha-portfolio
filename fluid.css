@@ -1,0 +1,97 @@
+/* Fluid revision: tactile paper, spring responses, and stickers beyond a panel. */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.22,1.35,.36,1)}
+body{background-image:linear-gradient(#80907607 1px,transparent 1px),linear-gradient(90deg,#80907607 1px,transparent 1px),radial-gradient(ellipse at 50% 40%,#fff9,transparent 75%);background-size:28px 28px,28px 28px,100% 100%}
+.site-header{background:linear-gradient(#f5f5f1f2 15%,#f5f5f1a0 70%,#f5f5f100);view-transition-name:site-header}
+.identity,.header-links{font-family:var(--sans);font-size:10px;font-weight:550;letter-spacing:.085em}
+.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.035em}
+.hero-role,.intro-right>p{font-family:var(--sans);font-size:12px;letter-spacing:.02em;line-height:1.8}
+.intro-left h1{font-weight:400;letter-spacing:-.055em}.hero-serif{letter-spacing:-.035em}
+.home-bottom{font-family:var(--sans);font-size:10px}.home-bottom .text-link{font-family:var(--sans);font-size:11px}
+.pocket-device,.pocket-area:hover .pocket-device{transform:translate3d(var(--pocket-x,0px),var(--pocket-y,0px),0) rotate(calc(-7deg + var(--pocket-roll,0deg))) rotateX(var(--pocket-rx,0deg)) rotateY(var(--pocket-ry,0deg));transition:box-shadow .5s var(--ease-out);will-change:auto}
+.pocket-device{transform-style:preserve-3d}.pocket-area{touch-action:pan-y;cursor:grab}.pocket-area:active{cursor:grabbing}.pocket-area button{cursor:pointer}
+.desktop-dock{gap:11px;padding:11px 16px 10px;border-radius:25px;background:linear-gradient(135deg,#ffffffde,#e8edf0b5);box-shadow:0 10px 35px #5c6e8217,inset 0 1px 2px #fff;view-transition-name:desktop-dock}
+.desktop-dock .dock-icon,.desktop-dock .dock-item:hover .dock-icon{transform:translate3d(0,calc((var(--dock-zoom,1) - 1)*-18px),0) scale(calc(var(--dock-zoom,1)*var(--icon-base,1)));transition:none;transform-origin:center bottom}
+.dock-label{transition:background .2s,color .2s}.dock-item{gap:8px}.dock-label{font-size:10px}
+.dock-item[aria-current] .dock-label{background:#6288b4;box-shadow:none}
+.view-heading h2,.about-intro h2{font-weight:400}.view-heading>p{font-size:13px}
+.project-grid{gap:44px 48px;padding:12px 12px 55px}
+.project-card{transform:rotate(var(--paper-angle,0deg));transform-origin:50% 65%;transition:transform .7s var(--spring);position:relative}
+.project-card:nth-child(2n){translate:0 33px}
+.project-card:hover,.project-card:focus-within{transform:rotate(0deg) translateY(-7px);z-index:2}
+.project-open{padding:11px 11px 0;border:1px solid #fff;border-radius:5px;box-shadow:0 7px 24px #4e614210;background:#fffffff0;transition:box-shadow .65s var(--ease-out)}
+.project-open:hover{transform:none;box-shadow:0 16px 40px #4e614218}
+.project-art{border-radius:2px}.project-info{padding:20px 13px 23px}
+.project-info h3{margin-top:12px}.project-info>p{font-size:12px}.project-meta{font-family:var(--sans);font-size:10px}
+.project-arrow{right:13px;top:60px}.work-filters button{border-color:#dce2d6;background:#ffffff80;font-family:var(--sans);font-size:11px;transition:background .25s,color .25s,transform .4s var(--spring);border-radius:18px}
+.work-filters button:hover{transform:translateY(-2px)}.work-filters button[aria-pressed="true"]{background:#e0e9f4}
+.about-collage{isolation:isolate}.student-card{box-shadow:3px 13px 30px #786e511c}.blue-note{box-shadow:2px 9px 21px #7189a51c}
+.file-note{border-color:#e6e9e1;background:#ffffff95;border-radius:13px}
+.playground-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+.sticker-window{order:-1}.mini-window{border-color:#e1e6db;border-radius:9px;box-shadow:0 7px 26px #6b79550a}
+.sticker-board{height:365px;margin:18px;background-color:#fafbf6;border:1px solid #e5eadd}
+.sticker-board>p{font-family:var(--sans);font-size:18px;color:#9ca692;line-height:1.2}
+.sticker-board>p>em{font-size:54px}.sticker-palette{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:13px;max-width:680px;margin:auto;padding:0 25px 15px}
+.sticker-palette>span{grid-column:1/-1;max-width:none;margin:0;text-align:center;font:10px var(--sans);color:#7a8870}
+.sticker-palette button{width:100%;height:75px;padding:2px;touch-action:none;position:relative}
+.sticker-palette button img{width:70px;height:70px;max-width:100%;object-fit:contain;margin:auto;pointer-events:none}
+.sticker-palette button:hover img{transform:translateY(-5px) rotate(-7deg)}
+.sticker-palette button img{transition:transform .5s var(--spring)}
+.board-hint{text-align:center;font:10px/1.8 var(--sans);padding-bottom:22px}
+.terminal-body{min-height:280px}.terminal-intro{font-size:13px}#terminal-output{min-height:110px}
+.window-chrome,.dialog-chrome{font-size:9px;padding-block:10px;background:linear-gradient(#fff,#eef0e9)}
+/* Page transitions preserve the dock, header, and everything left on the desk. */
+::view-transition{pointer-events:none}
+.view:not([hidden]){view-transition-name:workspace}
+.desktop-footer{view-transition-name:desktop-footer}
+::view-transition-group(root){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-group(workspace){animation-duration:.62s;animation-timing-function:var(--ease-out)}
+::view-transition-old(workspace){animation:workspace-leave .22s ease-out both}
+::view-transition-new(workspace){animation:workspace-arrive .62s var(--ease-out) both}
+::view-transition-group(desktop-dock),::view-transition-group(site-header),::view-transition-group(desktop-footer),::view-transition-group(desk-stickers),::view-transition-group(sticker-launcher),::view-transition-group(sticker-drawer){animation:none}
+::view-transition-old(desktop-dock),::view-transition-old(site-header),::view-transition-old(desktop-footer),::view-transition-old(desk-stickers),::view-transition-old(sticker-launcher),::view-transition-old(sticker-drawer){animation:none;opacity:0}
+::view-transition-new(desktop-dock),::view-transition-new(site-header),::view-transition-new(desktop-footer),::view-transition-new(desk-stickers),::view-transition-new(sticker-launcher),::view-transition-new(sticker-drawer){animation:none}
+@keyframes workspace-leave{to{opacity:0;filter:blur(3px);transform:translateY(-8px) scale(.992)}}
+@keyframes workspace-arrive{from{opacity:0;filter:blur(4px);transform:translateY(18px) scale(.992)}to{opacity:1;filter:blur(0);transform:none}}
+/* The sticker drawer is a site-wide tool, never hidden inside one page. */
+#desk-stickers{position:fixed;inset:88px 0 132px;z-index:16;pointer-events:none;overflow:hidden;view-transition-name:desk-stickers}
+#sticker-open{position:fixed;bottom:63px;right:29px;z-index:24;display:flex;align-items:center;gap:9px;font:11px var(--sans);color:#64775c;padding:7px 13px 7px 5px;border:1px solid #ffffffb3;border-radius:30px;background:#ffffffe3;box-shadow:0 3px 18px #4d654017;backdrop-filter:blur(12px);view-transition-name:sticker-launcher;transition:box-shadow .4s,transform .55s var(--spring)}
+#sticker-open:hover{transform:rotate(-3deg) translateY(-3px);box-shadow:0 8px 20px #4d654020}
+.sticker-peel{display:block;width:43px;height:43px;position:relative}
+.sticker-peel img{width:100%;height:100%;transform:rotate(-12deg);transition:transform .6s var(--spring)}
+#sticker-open:hover .sticker-peel img{transform:rotate(8deg)}
+.sticker-launch-arrow{font-size:14px;margin-left:12px}
+#sticker-tray{position:fixed;right:26px;bottom:131px;width:354px;max-height:calc(100dvh - 210px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;z-index:26;border:1px solid #fff;border-radius:21px;background:linear-gradient(140deg,#ffffffef,#f4f7eeed);backdrop-filter:blur(22px);box-shadow:0 15px 55px #3f543021,inset 0 1px 2px white;padding:22px 20px 16px;transform-origin:85% 100%;view-transition-name:sticker-drawer}
+.sticker-tray-heading{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
+.sticker-tray-heading .eyebrow{font-size:8px;letter-spacing:.03em;color:#8b9780}
+.sticker-tray-heading h2{font:italic 30px/1.1 var(--serif);margin-top:5px;letter-spacing:-.02em;font-weight:400}
+#sticker-close{font:23px/1 var(--sans);width:24px;height:24px;padding:0;color:#7b8a6d;border-radius:50%;background:#e8eee2}
+#sticker-tray-hint{font:10px/1.7 var(--sans);color:#7a8970;margin-top:12px}
+#desk-sticker-palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 7px;margin-top:20px;padding-bottom:18px}
+.sticker-choice{touch-action:none;padding:0;display:grid;place-items:center;position:relative;height:71px}
+.sticker-choice img{width:68px;height:68px;pointer-events:none;transition:transform .5s var(--spring);filter:drop-shadow(0 3px 2px #4f65460a)}
+.sticker-choice:nth-child(2n) img{rotate:7deg}.sticker-choice:nth-child(2n+1) img{rotate:-5deg}
+.sticker-choice:hover img,.sticker-choice:focus-visible img{transform:translateY(-6px) scale(1.12) rotate(5deg)}
+#sticker-tray.is-placing{opacity:0!important;pointer-events:none;transition:opacity .15s}
+.sticker-tray-footer{display:flex;align-items:center;gap:17px;border-top:1px solid #dfe6d7;padding-top:14px;font:10px var(--sans);color:#78896a}
+.sticker-tray-footer>button{padding:3px 0}.sticker-tray-footer>button:disabled{opacity:.38;cursor:default}
+#sticker-count{margin-left:auto;font:9px var(--mono);color:#8a967d}
+.sticker-key-hint{font:8px/1.7 var(--sans);color:#8d9882;margin-top:12px}
+.desk-sticker,.illustrated-sticker{position:absolute;left:50%;top:50%;width:100px;height:100px;border:0;background:none;padding:0;transform:translate(-50%,-50%) rotate(var(--sticker-angle,0deg));pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 3px 2px #54684912);user-select:none;line-height:1;z-index:1;transition:filter .25s}
+.desk-sticker img,.illustrated-sticker img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.desk-sticker:hover,.illustrated-sticker:hover{filter:drop-shadow(0 6px 4px #54684920)}
+.desk-sticker.is-dragging,.illustrated-sticker.is-dragging{cursor:grabbing;z-index:100;filter:drop-shadow(0 12px 7px #54684925)}
+.illustrated-sticker{width:90px;height:90px}
+.placed-sticker.illustrated-sticker{font-size:inherit;color:inherit}
+.sticker-ghost{position:fixed;left:0;top:0;width:96px;height:96px;pointer-events:none;z-index:100}
+.sticker-ghost img{width:100%;height:100%;filter:drop-shadow(0 12px 6px #3c503729)}
+body.is-sticker-dragging,body.is-sticker-dragging *{cursor:grabbing!important}
+@media(min-width:1600px){#sticker-open{right:39px;bottom:70px}#sticker-tray{right:36px;bottom:140px}}
+@media(max-width:1100px){.project-grid{gap:40px 30px}.project-art{height:250px}.project-info h3{font-size:30px}.project-info>p{font-size:11px}}
+@media(max-width:800px){.header-links{font-size:9px}.hero-role{font-size:11px}.project-grid{gap:35px 24px;padding-inline:5px}.project-card:nth-child(2n){translate:0 22px}.project-art{height:220px}.project-info{padding-inline:8px}.project-info h3{font-size:27px}.project-arrow{right:7px}.view-heading>p{font-size:11px}.desktop-dock{gap:7px}.sticker-board{height:320px}#sticker-open{right:18px;bottom:135px}.sticker-peel{width:35px;height:35px}#sticker-tray{bottom:193px;right:18px}}
+@media(max-width:480px){.identity{font-size:9px}.header-links{font-size:9px;gap:16px}.hero-role{font-size:10px}.home-bottom{font-size:9px}.home-bottom>p{font-size:9px}.home-bottom .text-link{font-size:9px}.project-grid{gap:30px;padding-inline:7px;padding-bottom:15px}.project-card:nth-child(2n){translate:0 0}.project-card{rotate:0deg}.project-open{padding:9px 9px 0}.project-art{height:245px}.project-info{padding:17px 10px 23px}.project-info h3{font-size:32px}.project-meta{font-size:9px}.project-info>p{font-size:11px}.project-arrow{right:10px}.desktop-dock{gap:4px;padding:10px 11px 9px;bottom:34px}.dock-label{font-size:9px}.dock-item{min-width:43px;gap:6px}.dock-icon{--icon-base:.93}.dock-divider{margin:0 2px}.sticker-board{height:270px;margin:11px}.sticker-board>p{font-size:15px}.sticker-board>p>em{font-size:43px}.sticker-palette{padding:0 13px 15px;gap:5px}.sticker-palette button{height:49px}.sticker-palette button img{height:47px}.sticker-palette>span{font-size:9px;padding-top:8px}.board-hint{font-size:9px;padding-inline:15px}.window-chrome{font-size:8px}.terminal-intro{font-size:11px}.illustrated-sticker{width:76px;height:76px}.desk-sticker{width:80px;height:80px}.view-heading .eyebrow{font-size:10px}.view-heading>p{font-size:11px}#sticker-open{font-size:10px;bottom:129px;right:16px;padding:5px 10px 5px 3px;background:#fffffff0;gap:4px}.sticker-peel{width:31px;height:31px}.sticker-launch-arrow{margin-left:7px}#sticker-tray{width:min(344px,calc(100% - 30px));right:15px;bottom:181px;padding:21px 18px 15px}.sticker-tray-heading h2{font-size:29px}.sticker-choice{height:63px}.sticker-choice img{width:61px;height:61px}#desk-sticker-palette{margin-top:15px;gap:8px 6px}.sticker-key-hint{font-size:8px}#desk-stickers{inset:78px 0 126px}.sticker-ghost{width:82px;height:82px}}
+@media(max-width:350px){.desktop-dock{gap:2px;padding-inline:9px}.dock-item{min-width:41px}.dock-label{font-size:8px}.identity{font-size:8px}.home-bottom{font-size:8px}.home-bottom>p{font-size:8px}.home-bottom .text-link{font-size:8px}.hero-role{font-size:9px}#sticker-tray{padding-inline:15px}.sticker-tray-heading h2{font-size:27px}.sticker-choice img{width:56px;height:56px}.sticker-choice{height:60px}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.pocket-device{animation:none!important}}
+.no-motion .pocket-device{animation:none!important}
+@media(max-width:480px){#sticker-open{top:78px;bottom:auto}#sticker-tray{top:130px;bottom:auto;max-height:calc(100dvh - 265px);transform-origin:85% 0}}
+
